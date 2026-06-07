@@ -1,0 +1,10 @@
+{
+  "port": 4000,
+  "secret": "comze-launcher-session-secret",
+  "javaPath": "java",
+  "maxRamMb": 2048,
+  "theme": "dark",
+  "defaultProfileId": "default",
+  "launcherVersion": "1.0.0",
+  "updateFeedUrl": "https://example.com/comze-launcher-update.json"
+}

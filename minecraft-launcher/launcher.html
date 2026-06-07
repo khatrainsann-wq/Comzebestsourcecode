@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMZE Launcher</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="launcher-shell">
+    <aside class="launcher-sidebar">
+      <div class="launcher-brand">
+        <img src="assets/logo.svg" alt="COMZE" />
+        <div>
+          <strong>COMZE</strong>
+          <span>Launcher</span>
+        </div>
+      </div>
+      <nav class="launcher-nav" id="sidebarNav"></nav>
+      <div class="sidebar-footer">
+        <button id="themeToggle">Toggle Theme</button>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </aside>
+    <main class="launcher-main">
+      <header class="launcher-header">
+        <div>
+          <h1 id="sectionTitle">Welcome</h1>
+          <p id="sectionSubtitle">Manage versions, profiles, mods and launch Minecraft from one local suite.</p>
+        </div>
+        <div class="top-actions">
+          <span id="accountInfo">Guest</span>
+          <button id="refreshLauncher">Refresh</button>
+        </div>
+      </header>
+
+      <section class="page" id="loginPage">
+        <div class="auth-card">
+          <h2>Login to COMZE</h2>
+          <form id="loginForm">
+            <label>Username<input name="username" required /></label>
+            <label>Password<input type="password" name="password" required /></label>
+            <button type="submit">Login</button>
+          </form>
+          <p>New user? <button id="showRegister">Register</button></p>
+        </div>
+      </section>
+
+      <section class="page hidden" id="registerPage">
+        <div class="auth-card">
+          <h2>Create Offline Account</h2>
+          <form id="registerForm">
+            <label>Username<input name="username" required /></label>
+            <label>Password<input type="password" name="password" required /></label>
+            <button type="submit">Register</button>
+          </form>
+          <p>Already have an account? <button id="showLogin">Login</button></p>
+        </div>
+      </section>
+
+      <section class="page hidden" id="overviewPage">
+        <div class="grid overview-grid">
+          <div class="card summary-card">
+            <h3>Launcher Overview</h3>
+            <div class="summary-list">
+              <div><span>Installed Versions</span><strong id="installedVersionCount">0</strong></div>
+              <div><span>Profiles</span><strong id="profileCount">0</strong></div>
+              <div><span>Active Theme</span><strong id="activeTheme">Dark</strong></div>
+            </div>
+          </div>
+          <div class="card launch-card">
+            <h3>Quick Launch</h3>
+            <label>Profile<select id="launchProfile"></select></label>
+            <label>Version<select id="launchVersion"></select></label>
+            <button id="launchButton">Launch</button>
+            <div class="progress-bar"><div id="launchProgress"></div></div>
+            <p id="launchMessage">Ready to start your session.</p>
+          </div>
+          <div class="card news-card">
+            <h3>News</h3>
+            <ul id="newsList" class="news-list"></ul>
+          </div>
+          <div class="card activity-card">
+            <h3>Activity</h3>
+            <pre id="activityLog" class="log-box"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="accountsPage">
+        <div class="card accounts-card">
+          <h3>Account Manager</h3>
+          <form id="accountCreateForm" class="inline-form">
+            <input name="username" placeholder="Username" required />
+            <input name="password" placeholder="Password" type="password" required />
+            <button type="submit">Add Account</button>
+          </form>
+          <table class="data-table">
+            <thead><tr><th>Username</th><th>Type</th><th>Created</th><th>Actions</th></tr></thead>
+            <tbody id="accountsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page hidden" id="profilesPage">
+        <div class="card profiles-card">
+          <div class="card-header">
+            <h3>Profiles</h3>
+            <button id="createProfileButton">Create Profile</button>
+          </div>
+          <div id="profilesList" class="profile-list"></div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="versionsPage">
+        <div class="card versions-card">
+          <h3>Version Management</h3>
+          <div class="version-actions">
+            <input id="versionIdInput" placeholder="Version id (e.g. 1.20.4)" />
+            <button id="installVersionButton">Install Version</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Installed Versions</th><th>Actions</th></tr></thead>
+            <tbody id="versionsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page hidden" id="modsPage">
+        <div class="grid file-grid">
+          <div class="card storage-card">
+            <h3>Mod Library</h3>
+            <input type="file" id="modUploadInput" />
+            <button id="uploadModButton">Upload Mod</button>
+            <ul id="modList" class="file-list"></ul>
+          </div>
+          <div class="card storage-card">
+            <h3>Resource Packs</h3>
+            <input type="file" id="resourceUploadInput" />
+            <button id="uploadResourceButton">Upload Pack</button>
+            <ul id="resourceList" class="file-list"></ul>
+          </div>
+          <div class="card storage-card">
+            <h3>Shaders</h3>
+            <input type="file" id="shaderUploadInput" />
+            <button id="uploadShaderButton">Upload Shader</button>
+            <ul id="shaderList" class="file-list"></ul>
+          </div>
+          <div class="card storage-card">
+            <h3>Assets</h3>
+            <input type="file" id="assetUploadInput" />
+            <button id="uploadAssetButton">Upload Asset</button>
+            <ul id="assetList" class="file-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="settingsPage">
+        <div class="card settings-card">
+          <h3>Launcher Settings</h3>
+          <form id="settingsForm">
+            <label>Java Executable Path<input name="javaPath" /></label>
+            <label>Max RAM (MB)<input name="maxRamMb" type="number" min="512" /></label>
+            <label>Theme<select name="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+            <button type="submit">Save Settings</button>
+          </form>
+          <div class="log-box" id="crashLog"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
