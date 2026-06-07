@@ -1,0 +1,12 @@
+{
+  "port": 3000,
+  "secret": "comze-panel-session-secret",
+  "serverDir": "./server",
+  "backupDir": "./backups",
+  "pluginDir": "./server/plugins",
+  "maxLogLines": 200,
+  "autoRestart": false,
+  "monitorInterval": 2000,
+  "sessionTimeout": 86400000,
+  "defaultRole": "user"
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMZE Server Panel</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="panel-sidebar">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="COMZE" class="brand-logo" />
+        <div>
+          <strong>COMZE</strong>
+          <span>Server Panel</span>
+        </div>
+      </div>
+      <nav class="panel-menu" id="menu">
+        <button data-section="dashboard" class="active">Dashboard</button>
+        <button data-section="console">Console</button>
+        <button data-section="files">File Manager</button>
+        <button data-section="plugins">Plugins</button>
+        <button data-section="backups">Backups</button>
+        <button data-section="settings">Settings</button>
+        <button data-section="activity">Activity</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="toggleTheme">Toggle Theme</button>
+        <button id="logoutButton">Logout</button>
+      </div>
+    </aside>
+
+    <main class="panel-main">
+      <header class="panel-header">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p class="subtitle">Manage your local Minecraft server securely from one panel.</p>
+        </div>
+        <div class="header-actions">
+          <span id="userBadge">Guest</span>
+          <button id="refreshButton">Refresh</button>
+        </div>
+      </header>
+
+      <section class="page" id="loginPage">
+        <div class="auth-panel">
+          <h2>Sign in to COMZE</h2>
+          <form id="loginForm">
+            <label>Username<input name="username" required /></label>
+            <label>Password<input name="password" type="password" required /></label>
+            <button type="submit">Login</button>
+          </form>
+          <p class="auth-alt">New here? <button id="showRegister">Create account</button></p>
+        </div>
+      </section>
+
+      <section class="page hidden" id="registerPage">
+        <div class="auth-panel">
+          <h2>Create your admin account</h2>
+          <form id="registerForm">
+            <label>Username<input name="username" required /></label>
+            <label>Password<input name="password" type="password" required /></label>
+            <button type="submit">Register</button>
+          </form>
+          <p class="auth-alt">Already have an account? <button id="showLogin">Login</button></p>
+        </div>
+      </section>
+
+      <section class="page hidden" id="dashboardPage">
+        <div class="grid dashboard-grid">
+          <article class="card status-card">
+            <h3>Server Overview</h3>
+            <div class="status-grid">
+              <div><span>Status</span><strong id="serverStatus">Offline</strong></div>
+              <div><span>Auto restart</span><strong id="serverAutoRestart">Off</strong></div>
+              <div><span>Uptime</span><strong id="serverUptime">0s</strong></div>
+            </div>
+          </article>
+          <article class="card stats-card">
+            <h3>Resource Usage</h3>
+            <div class="metrics-row">
+              <div><span>CPU</span><strong id="cpuLoad">0%</strong></div>
+              <div><span>RAM</span><strong id="ramUsage">0%</strong></div>
+              <div><span>Disk</span><strong id="diskUsage">0%</strong></div>
+            </div>
+            <div class="progress-row">
+              <div><span>RAM</span><div class="bar"><div id="ramBar"></div></div></div>
+              <div><span>Disk</span><div class="bar"><div id="diskBar"></div></div></div>
+            </div>
+          </article>
+          <article class="card actions-card">
+            <h3>Quick Actions</h3>
+            <div class="action-grid">
+              <button data-action="start">Start</button>
+              <button data-action="stop">Stop</button>
+              <button data-action="restart">Restart</button>
+              <button data-action="kill">Kill</button>
+              <button data-action="toggleAutoRestart">Toggle Auto Restart</button>
+            </div>
+          </article>
+          <article class="card activity-card">
+            <h3>Recent Activity</h3>
+            <ul id="activityFeed" class="activity-feed"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="page hidden" id="consolePage">
+        <div class="panel-row">
+          <div class="card console-card">
+            <div class="card-header"><h3>Live Console</h3><button id="refreshConsole">Refresh</button></div>
+            <pre id="consoleOutput" class="console-output"></pre>
+          </div>
+          <div class="card command-card">
+            <h3>Send Command</h3>
+            <form id="consoleForm">
+              <input name="command" placeholder="Enter command" required />
+              <button type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="filesPage">
+        <div class="card file-card">
+          <div class="card-header"><h3>File Manager</h3><button id="refreshFiles">Refresh</button></div>
+          <div class="file-toolbar">
+            <button id="newFolderButton">New Folder</button>
+            <button id="newFileButton">New File</button>
+            <input type="file" id="uploadInput" />
+          </div>
+          <table class="file-table">
+            <thead><tr><th>Name</th><th>Type</th><th>Size</th><th>Actions</th></tr></thead>
+            <tbody id="fileList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page hidden" id="pluginsPage">
+        <div class="card plugin-card">
+          <div class="card-header"><h3>Plugin Manager</h3></div>
+          <input type="file" id="pluginInput" />
+          <button id="uploadPluginButton">Upload Plugin</button>
+          <ul id="pluginList" class="plugin-list"></ul>
+        </div>
+      </section>
+
+      <section class="page hidden" id="backupsPage">
+        <div class="card backups-card">
+          <div class="card-header"><h3>Backups</h3></div>
+          <button id="createBackupButton">Create Backup</button>
+          <ul id="backupList" class="backup-list"></ul>
+        </div>
+      </section>
+
+      <section class="page hidden" id="settingsPage">
+        <div class="card settings-card">
+          <h3>Server Settings</h3>
+          <form id="settingsForm">
+            <label>Server Jar Path<input name="serverDir" value="./server" /></label>
+            <label>Auto Restart<input type="checkbox" name="autoRestart" /></label>
+            <button type="submit">Save Settings</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="page hidden" id="activityPage">
+        <div class="card audit-card">
+          <h3>Audit & Activity Logs</h3>
+          <div class="panel-row">
+            <div class="log-box"><h4>Activity</h4><pre id="activityLog"></pre></div>
+            <div class="log-box"><h4>Console Audit</h4><pre id="auditLog"></pre></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
